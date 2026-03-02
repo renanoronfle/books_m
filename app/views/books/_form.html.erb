@@ -1,0 +1,7 @@
+<%= form_for @book, url: books_path, html: { data: { turbo: false } } do |form| %>
+    <%= form.label :name %>
+    <%= form.text_field :name %>
+    <%= form.label :isbn %>
+    <%= form.text_field :isbn %>
+    <%= form.submit "Create Book" %>
+<% end %>

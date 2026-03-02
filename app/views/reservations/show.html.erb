@@ -1,0 +1,27 @@
+<% if notice %>
+  <p class="notice"><%= notice %></p>
+<% end %>
+<% if alert %>
+  <p class="alert"><%= alert %></p>
+<% end %>
+
+<h1>Reservation #<%= @reservation.id %></h1>
+
+<p><strong>User:</strong> <%= link_to @reservation.user.name, user_path(@reservation.user) %></p>
+<p><strong>Book:</strong> <%= link_to @reservation.book.name, book_path(@reservation.book) %></p>
+<p><strong>Status:</strong> <%= reservation_status_label(@reservation.status) %></p>
+
+<% if @reservation.available_transition_events.any? %>
+  <p><strong>Change status:</strong></p>
+  <div class="reservation-transitions">
+    <% @reservation.available_transition_events.each do |event| %>
+      <%= button_to transition_label(event),
+          transition_reservation_path(@reservation, event: event),
+          method: :patch,
+          class: "button transition-#{event}" %>
+    <% end %>
+  </div>
+<% end %>
+
+<%= link_to "Edit", edit_reservation_path(@reservation) %> |
+<%= link_to "Back to reservations", reservations_path %>

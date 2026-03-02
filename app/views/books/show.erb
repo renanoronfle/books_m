@@ -1,0 +1,7 @@
+<% if notice %>
+    <p class="notice"><%= notice %></p>
+<% end %>
+
+<h1><%= @book.name %></h1>
+<p><%= @book.isbn %></p>
+<%= link_to "Back to books", books_path %>

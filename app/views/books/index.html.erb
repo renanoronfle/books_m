@@ -1,0 +1,8 @@
+<h1>Book#index</h1>
+<% @books.each do |book| %>
+    <p><%= book.name %></p>
+<% end %>
+
+<%= paginate @books %>
+
+<p><%= link_to "New Book", new_book_path %></p> 

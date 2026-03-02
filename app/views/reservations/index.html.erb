@@ -1,0 +1,11 @@
+<h1>Reservations</h1>
+
+<% @reservations.each do |reservation| %>
+  <p>
+    <%= link_to "##{reservation.id} - #{reservation.user.name} / #{reservation.book.name} (#{reservation.status})", reservation_path(reservation) %>
+  </p>
+<% end %>
+
+<%= paginate @reservations %>
+
+<p><%= link_to "New Reservation", new_reservation_path %></p>

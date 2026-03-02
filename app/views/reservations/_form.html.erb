@@ -1,0 +1,20 @@
+<% if @reservation.errors.any? %>
+  <div id="error_explanation">
+    <h2><%= pluralize(@reservation.errors.count, "error") %> prohibited this reservation from being saved:</h2>
+    <ul>
+      <% @reservation.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>
+
+<%= form_with model: @reservation, url: @reservation.persisted? ? reservation_path(@reservation) : reservations_path, method: @reservation.persisted? ? :patch : :post, html: { data: { turbo: false } } do |form| %>
+  <%= form.label :user_id, "User" %>
+  <%= form.collection_select :user_id, @users, :id, :name, { prompt: "Select user" }, required: true %>
+
+  <%= form.label :book_id, "Book" %>
+  <%= form.collection_select :book_id, @books, :id, :name, { prompt: "Select book" }, required: true %>
+
+  <%= form.submit @reservation.persisted? ? "Update Reservation" : "Create Reservation" %>
+<% end %>
